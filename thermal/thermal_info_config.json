@@ -28,15 +28,50 @@
             "PassiveDelay": 1000
         },
         {
+            "Name": "lcd-skin",
+            "Type": "DISPLAY",
+            "HotThreshold": [
+                "NAN",
+                43,
+                45,
+                48,
+                53,
+                "NAN",
+                "NAN"
+            ],
+            "HotHysteresis": [
+                0,
+                2,
+                2,
+                3,
+                5,
+                0,
+                0
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": true,
+            "VirtualSensor": true,
+            "Combination": [
+                "quiet-therm"
+            ],
+            "Coefficient": [
+                "1.0"
+            ],
+            "Formula": "WEIGHTED_AVG",
+            "PollingDelay": 1000,
+            "PassiveDelay": 1000
+        },
+        {
             "Name": "skin-gpu",
             "Type": "UNKNOWN",
             "HotThreshold": [
                 "NAN",
+                39,
+                42,
+                45,
                 48,
                 51,
-                54,
-                57,
-                60,
                 "NAN"
             ],
             "HotHysteresis": [
@@ -68,22 +103,22 @@
                     "LimitInfoFrequency": [
                         630000000,
                         630000000,
-                        510000000,
                         450000000,
                         390000000,
                         305000000,
-                        305000000
+                        180000000,
+                        180000000
                     ]
                 }
             ]
         },
         {
-            "Name": "skin-cpu",
+            "Name": "skin-cpu-big",
             "Type": "UNKNOWN",
             "HotThreshold": [
                 "NAN",
-                50,
-                54,
+                43,
+                "NAN",
                 "NAN",
                 "NAN",
                 "NAN",
@@ -92,7 +127,7 @@
             "HotHysteresis": [
                 0,
                 3,
-                2,
+                0,
                 0,
                 0,
                 0,
@@ -115,26 +150,64 @@
             "BindedCdevInfo": [
                 {
                     "CdevRequest": "cpufreq-cpu4",
-                    "LimitInfoFrequency": [
-                        1766400,
-                        1248000,
-                        960000,
-                        960000,
-                        960000,
-                        960000,
-                        960000
+                    "LimitInfo": [
+                        0,
+                        7,
+                        7,
+                        7,
+                        7,
+                        7,
+                        7
                     ]
-                },
+                }
+            ]
+        },
+        {
+            "Name": "skin-cpu-little",
+            "Type": "UNKNOWN",
+            "HotThreshold": [
+                "NAN",
+                45,
+                "NAN",
+                "NAN",
+                "NAN",
+                "NAN",
+                "NAN"
+            ],
+            "HotHysteresis": [
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": false,
+            "VirtualSensor": true,
+            "Combination": [
+                "quiet-therm"
+            ],
+            "Coefficient": [
+                "1.0"
+            ],
+            "Formula": "WEIGHTED_AVG",
+            "PollingDelay": 1000,
+            "PassiveDelay": 1000,
+            "Hidden": true,
+            "BindedCdevInfo": [
                 {
                     "CdevRequest": "cpufreq-cpu0",
                     "LimitInfoFrequency": [
                         1555200,
-                        1555200,
-                        1248000,
-                        1248000,
-                        1248000,
-                        1248000,
-                        1248000
+                        864000,
+                        864000,
+                        864000,
+                        864000,
+                        864000,
+                        864000
                     ]
                 }
             ]
@@ -144,18 +217,18 @@
             "Type": "UNKNOWN",
             "HotThreshold": [
                 "NAN",
-                45,
-                49,
-                54,
-                57,
+                39,
+                43,
+                53,
+                55,
                 "NAN",
                 "NAN"
             ],
             "HotHysteresis": [
                 0,
+                5,
                 4,
-                3,
-                3,
+                10,
                 2,
                 0,
                 0
@@ -194,7 +267,7 @@
             "Type": "UNKNOWN",
             "HotThreshold": [
                 "NAN",
-                80,
+                "NAN",
                 "NAN",
                 "NAN",
                 "NAN",
@@ -203,7 +276,7 @@
             ],
             "HotHysteresis": [
                 0,
-                5,
+                0,
                 0,
                 0,
                 0,
@@ -214,21 +287,7 @@
             "Multiplier": 0.001,
             "Monitor": false,
             "PollingDelay": 1000,
-            "PassiveDelay": 250,
-            "BindedCdevInfo": [
-                {
-                    "CdevRequest": "cpufreq-cpu4",
-                    "LimitInfoFrequency": [
-                        1766400,
-                        960000,
-                        960000,
-                        960000,
-                        960000,
-                        960000,
-                        960000
-                    ]
-                }
-            ]
+            "PassiveDelay": 250
         },
         {
             "Name": "cpu0-thermal",
@@ -464,8 +523,7 @@
         },
         {
             "Name": "cpufreq-cpu4",
-            "Type": "CPU",
-            "ScalingAvailableFrequenciesPath": "/sys/devices/system/cpu/cpufreq/policy4/scaling_available_frequencies"
+            "Type": "CPU"
         },
         {
             "Name": "devfreq-fdb00000.gpu",

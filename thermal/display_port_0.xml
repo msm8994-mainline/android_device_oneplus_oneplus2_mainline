@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    JDI JD35695 panel. The thermal throttling steps are the stock
-    thermal-engine LCD limits on the skin thermistor: 230, 200, 175 and 100
-    of 255 at 43, 45, 48 and 53 C.
+    JDI JD35695 panel. Brightness is capped to 230, 200, 175 and 100 of 255
+    at 43, 45, 48 and 53 C on the skin thermistor (lcd-skin, a DISPLAY
+    sensor on quiet_therm in the thermal HAL).
 -->
 <displayConfiguration>
     <name>Built-in screen</name>
@@ -20,21 +20,25 @@
     <thermalThrottling>
         <brightnessThrottlingMap>
             <brightnessThrottlingPoint>
-                <thermalStatus>moderate</thermalStatus>
+                <thermalStatus>light</thermalStatus>
                 <brightness>0.902</brightness>
             </brightnessThrottlingPoint>
             <brightnessThrottlingPoint>
-                <thermalStatus>severe</thermalStatus>
+                <thermalStatus>moderate</thermalStatus>
                 <brightness>0.784</brightness>
             </brightnessThrottlingPoint>
             <brightnessThrottlingPoint>
-                <thermalStatus>critical</thermalStatus>
+                <thermalStatus>severe</thermalStatus>
                 <brightness>0.686</brightness>
             </brightnessThrottlingPoint>
             <brightnessThrottlingPoint>
-                <thermalStatus>emergency</thermalStatus>
+                <thermalStatus>critical</thermalStatus>
                 <brightness>0.392</brightness>
             </brightnessThrottlingPoint>
         </brightnessThrottlingMap>
     </thermalThrottling>
+    <tempSensor>
+        <type>DISPLAY</type>
+        <name>lcd-skin</name>
+    </tempSensor>
 </displayConfiguration>
