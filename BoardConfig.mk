@@ -15,6 +15,10 @@ $(call soong_config_set,minigbm_upstream,platform,msm)
 # A/B
 AB_OTA_UPDATER := false
 
+# Boot and recovery images: lk2nd, then the Android image 512 KiB in
+BOARD_CUSTOM_BOOTIMG := true
+BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/lk2nd.mk
+
 # Boot parameters (no UART console: the phone has none, and printing to it
 # slows the boot down; the emulator adds its own)
 BOARD_KERNEL_CMDLINE := \
