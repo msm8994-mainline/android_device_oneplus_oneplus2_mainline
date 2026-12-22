@@ -168,7 +168,7 @@
             "HotThreshold": [
                 "NAN",
                 45,
-                "NAN",
+                51,
                 "NAN",
                 "NAN",
                 "NAN",
@@ -177,7 +177,7 @@
             "HotHysteresis": [
                 0,
                 3,
-                0,
+                3,
                 0,
                 0,
                 0,
@@ -202,7 +202,7 @@
                     "CdevRequest": "cpufreq-cpu0",
                     "LimitInfoFrequency": [
                         1555200,
-                        864000,
+                        1248000,
                         864000,
                         864000,
                         864000,
