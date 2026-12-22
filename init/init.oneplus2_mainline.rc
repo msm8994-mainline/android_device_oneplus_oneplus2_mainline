@@ -104,3 +104,11 @@ on boot
     write /dev/cpuset/foreground/cpus 0-7
     write /dev/cpuset/camera-daemon/cpus 0-7
     write /dev/cpuset/top-app/cpus 0-7
+
+    # CPU time and clock speed of background work, below those of the UI
+    write /dev/cpuctl/background/cpu.shares 102
+    write /dev/cpuctl/system-background/cpu.shares 204
+    write /dev/cpuctl/dex2oat/cpu.shares 102
+    write /dev/cpuctl/background/cpu.uclamp.max 40
+    write /dev/cpuctl/system-background/cpu.uclamp.max 50
+    write /dev/cpuctl/dex2oat/cpu.uclamp.max 60
